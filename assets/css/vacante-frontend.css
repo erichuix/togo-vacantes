@@ -1,0 +1,712 @@
+/* Togo Vacantes - Frontend Styles (Refactorizado) */
+
+/* ========================================
+   Gallery Widget
+   ======================================== */
+.togo-vacante-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.togo-vacante-gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.togo-vacante-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.togo-vacante-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.elementor-widget-togo-vacante-overview .section-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.togo-vacante-overview {
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 24px;
+  background: #fff;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Location Widget (Badge Style)
+   ======================================== */
+.togo-vacante-location {
+  display: inline-block;
+  background: #e0f2fe; /* Azul claro para ubicación */
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0369a1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.togo-vacante-location .location-code {
+  font-weight: 700;
+}
+
+.togo-vacante-location .location-name {
+  font-weight: 600;
+}
+
+/* ========================================
+   Featured Image Widget
+   ======================================== */
+.togo-vacante-featured-image {
+  display: block;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.togo-vacante-featured-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px; /* Agregado borde redondeado */
+}
+
+.togo-vacante-featured-image.has-gradient {
+  --gradient-height: 50%;
+}
+
+/* (Se mantienen los selectores de gradiente data-attribute igual) */
+.togo-vacante-featured-image.has-gradient[data-gradient-height="30"] { --gradient-height: 30%; }
+.togo-vacante-featured-image.has-gradient[data-gradient-height="40"] { --gradient-height: 40%; }
+/* ... resto de gradientes ... */
+
+.featured-image-gradient-dark {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to top, #f9fafb, rgb(249 250 251 / 0.2), transparent);
+  height: 100%;
+}
+
+/* ========================================
+   Requirements & FAQs Widgets
+   ======================================== */
+.togo-vacante-requirements-title,
+.togo-vacante-faqs-title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.requirement-item,
+.faq-item {
+  border: 1px solid #eee;
+  margin-bottom: 20px;
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.requirement-title,
+.faq-question {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.requirement-title.active,
+.faq-question.active,
+.requirement-title:hover,
+.faq-question:hover {
+  background-color: #f9fafb;
+}
+
+.requirement-title-text,
+.faq-question-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.requirement-icon svg,
+.faq-icon svg {
+  transition: transform 0.3s ease;
+  color: #9ca3af;
+}
+
+.requirement-title.active .requirement-icon svg,
+.faq-question.active .faq-icon svg {
+  transform: rotate(180deg);
+}
+
+.requirement-content,
+.faq-answer {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.requirement-content.active,
+.faq-answer.active {
+  padding: 20px 24px;
+  max-height: 2000px;
+}
+
+/* Checkmark list styling specific for jobs */
+.requirement-content-text ul li:before {
+  content: "✓";
+  position: absolute;
+  left: 0; top: 0;
+  width: 20px; height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d1fae5;
+  color: #059669;
+  font-weight: bold;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* ========================================
+   Eligibility (Perfil del Candidato)
+   ======================================== */
+.togo-vacante-eligibility-title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.eligibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.eligibility-column {
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 200px;
+}
+
+.eligibility-column.can-apply {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+/* Reutilizamos clases pero conceptualmente pueden ser "Requisitos" vs "No deseado" */
+.eligibility-column.cannot-apply {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .eligibility-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   Search Form Widget
+   ======================================== */
+.togo-vacante-search-form {
+  background: #ffffff;
+  border-radius: 50px;
+  padding: 8px 8px 8px 0px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.vacante-search-form-inner {
+  display: flex;
+  align-items: center;
+}
+
+.vacante-search-fields {
+  display: flex;
+  flex: 1;
+}
+
+.vacante-search-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  padding-right: 12px;
+  border-left: 1px solid #eee;
+}
+
+.vacante-search-field:first-child { border-left: 0; }
+
+.vacante-search-field .field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.vacante-search-field .field-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vacante-search-field .field-wrapper svg {
+  color: #ef4444; /* Color de marca principal */
+  flex-shrink: 0;
+}
+
+.vacante-search-field .field-select {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+  width: 100%;
+  outline: none;
+}
+
+.vacante-search-submit {
+  background: #ef4444;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.vacante-search-submit:hover { background: #dc2626; }
+.vacante-search-submit svg { stroke: #ffffff; width: 22px; }
+
+/* Responsive Search */
+@media (max-width: 768px) {
+  .togo-vacante-search-form {
+	border-radius: 20px;
+	padding: 0;
+  }
+  .vacante-search-form-inner { flex-direction: column; }
+  .vacante-search-fields { flex-direction: column; width: 100%; }
+  .vacante-search-field {
+	padding: 12px 16px;
+	border-left: 0;
+	border-bottom: 1px solid #e5e7eb;
+  }
+  .vacante-search-submit {
+	width: 100%;
+	border-radius: 0 0 20px 20px;
+	height: 48px;
+  }
+}
+
+/* ========================================
+   Archive & Grid Layouts
+   ======================================== */
+.vacante-archive-wrapper {
+  padding: 40px 0;
+  background: #f9fafb;
+}
+
+.vacante-archive-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.vacante-archive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.vacante-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .vacante-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .vacante-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   VACANTE CARD (Tarjeta de Empleo)
+   ======================================== */
+.vacante-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  height: 100%;
+}
+
+.vacante-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.vacante-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Card Image & Badges */
+.vacante-card-image {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+
+.vacante-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cambiar a 'contain' si usas logos corporativos */
+  transition: transform 0.3s;
+}
+
+.vacante-card:hover .vacante-card-image img {
+  transform: scale(1.05);
+}
+
+/* Badge: Tipo de Contrato */
+.vacante-card-badges {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 2;
+}
+
+.badge-type {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: #dbeafe; /* Azul suave */
+  color: #1e40af; /* Azul oscuro */
+  text-transform: uppercase;
+}
+
+/* Badge: Ubicación (Superpuesto) */
+.vacante-card-destination {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  z-index: 2;
+}
+
+.vacante-card-destination span {
+  display: inline-block;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+/* Wishlist Button */
+.vacante-card-wishlist {
+  position: absolute;
+  top: 12px; right: 12px;
+  z-index: 2;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  display: flex;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.vacante-card-wishlist:hover { transform: scale(1.1); background: white; }
+.vacante-card-wishlist.added svg { fill: #ef4444; stroke: #ef4444; }
+
+/* Card Content */
+.vacante-card-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vacante-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 12px 0;
+}
+
+.vacante-card-title a {
+  color: #1f2937;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.vacante-card-title a:hover { color: #ef4444; }
+
+/* Meta Info (Iconos) */
+.vacante-card-meta {
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+.vacante-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.vacante-meta-item svg {
+  color: #ef4444;
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+}
+
+/* Card Footer */
+.vacante-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.vacante-date {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.vacante-card-price .price-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #16a34a; /* Verde para salarios */
+}
+
+/* ========================================
+   Taxonomy List (Slider de Categorías)
+   ======================================== */
+.vacante-taxonomy-list-wrapper {
+  position: relative;
+}
+
+.vacante-taxonomy-list-wrapper .swiper-navigation-wrapper {
+  position: absolute;
+  top: -60px; right: 0;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.vacante-swiper-button-prev,
+.vacante-swiper-button-next {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #eee;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.vacante-swiper-button-prev:hover,
+.vacante-swiper-button-next:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.vacante-taxonomy-item-inner {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vacante-taxonomy-image {
+  position: relative;
+  padding-top: 60%;
+  overflow: hidden;
+}
+
+.vacante-taxonomy-image img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.vacante-taxonomy-item-inner:hover .vacante-taxonomy-image img {
+  transform: scale(1.1);
+}
+
+.vacante-taxonomy-content {
+  padding: 24px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vacante-taxonomy-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vacante-taxonomy-title a {
+  color: #111;
+  text-decoration: none;
+}
+
+.vacante-taxonomy-desc {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.vacante-taxonomy-link {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ef4444;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   My Applications (Antes My Bookings)
+   ======================================== */
+.togo-my-applications .filter-status {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+  list-style: none;
+  padding: 0;
+}
+
+.togo-my-applications .filter-status a {
+  font-size: 18px;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.togo-my-applications .filter-status a.active {
+  color: #ef4444;
+  text-decoration: underline;
+}
+
+.togo-my-applications table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.togo-my-applications tr th {
+  text-align: left;
+  padding: 12px;
+  color: #6b7280;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.togo-my-applications tr td {
+  padding: 20px 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.togo-my-applications .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.togo-my-applications .status-badge.pending { background-color: #fef3c7; color: #92400e; }
+.togo-my-applications .status-badge.approved { background-color: #d1fae5; color: #065f46; }
+.togo-my-applications .status-badge.rejected { background-color: #fee2e2; color: #991b1b; }
+
+/* ========================================
+   Application Form
+   ======================================== */
+.togo-vacante-application-form {
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  max-width: 600px;
+}
+
+.togo-vacante-form-title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.togo-vacante-submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.togo-vacante-submit-btn:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* ========================================
+   Swiper Mobile Overrides
+   ======================================== */
+@media (max-width: 767px) {
+  .vacante-grid-desktop { display: none !important; }
+  
+  .vacante-grid-swiper {
+	display: block;
+	position: relative;
+	visibility: visible;
+  }
+  
+  .vacante-grid-swiper .swiper-pagination-bullet-active {
+	background: #ef4444;
+  }
+}

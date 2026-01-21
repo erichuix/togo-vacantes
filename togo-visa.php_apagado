@@ -1,0 +1,29 @@
+<?php
+/*
+Plugin Name: Togo Visa
+Description: Visa management plugin for Togo theme
+Author: Uxper
+Version: 1.0.0
+Author URI: https://uxper.co
+Text Domain: togo-visa
+Domain Path: /languages/
+*/
+
+defined('ABSPATH') || exit;
+
+if (!defined('TOGO_VISA_PATH')) {
+    define('TOGO_VISA_PATH', plugin_dir_path(__FILE__));
+}
+
+if (!defined('TOGO_VISA_DIR')) {
+    define('TOGO_VISA_DIR', plugin_dir_url(__FILE__));
+}
+
+// Include helper functions
+require_once TOGO_VISA_PATH . 'inc/class-helper.php';
+
+// Include the setup file
+require_once TOGO_VISA_PATH . 'inc/class-setup.php';
+
+// Initialize the plugin
+\Togo_Visa\Setup::instance();

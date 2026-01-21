@@ -1,0 +1,16 @@
+/* Elementor Editor Styles for Visa */
+.elementor-element.elementor-widget-togo-visa-heading
+  .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-location
+  .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-overview
+  .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-requirements
+  .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-processing-time
+  .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-price .elementor-widget-container,
+.elementor-element.elementor-widget-togo-visa-application-form
+  .elementor-widget-container {
+  min-height: 50px;
+}

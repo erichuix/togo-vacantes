@@ -1,0 +1,1 @@
+﻿    public function modify_visa_archive_query($query)\r\n    {\r\n        if (!is_admin() && $query->is_main_query()) {\r\n            if (is_post_type_archive('togo_visa') || is_tax(array('togo_visa_destination', 'togo_visa_nationality', 'togo_visa_type'))) {\r\n                $query->set('posts_per_page', 6);\r\n            }\r\n        }\r\n    }\r\n}
